@@ -1,0 +1,15 @@
+<header class="header">
+  <button *ngIf="isLoggedIn()" class="home-button" (click)="goToStart()">🏠 Startseite</button>
+
+  <!-- If user is logged in -->
+  <div *ngIf="isLoggedIn()" class="logo">
+    {{ username ? username + "’s Recipe Manager" : "Recipe Manager" }}
+  </div>
+
+  <!-- if user isn´t logged in -->
+  <div *ngIf="!isLoggedIn()" class="logo center-title">
+    The Peak Recipe Manager
+  </div>
+
+  <button *ngIf="isLoggedIn()" class="logout-button" (click)="logout()">🚪 Ausloggen</button>
+</header>

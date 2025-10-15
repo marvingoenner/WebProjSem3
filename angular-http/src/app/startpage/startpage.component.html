@@ -1,0 +1,59 @@
+<div class="startpage-container">
+  <div class="button-container">
+
+    <!-- Button for searching and filtering recipes -->
+    <div class="button-wrapper">
+      <span class="arrow left-arrow" [class.active]="activeIndex === 0">➜</span>
+      <button routerLink="/recipe-search" class="navigate-button">
+        Rezepte durchsuchen und filtern
+      </button>
+      <span class="arrow right-arrow" [class.active]="activeIndex === 0">➜</span>
+    </div>
+
+    <!-- Button for ingredient overview -->
+    <div class="button-wrapper">
+      <span class="arrow left-arrow" [class.active]="activeIndex === 1">➜</span>
+      <button routerLink="/ingredient-search" class="navigate-button">
+        Zutatenübersicht
+      </button>
+      <span class="arrow right-arrow" [class.active]="activeIndex === 1">➜</span>
+    </div>
+
+    <!-- Button for recipe management -->
+    <div class="button-wrapper">
+      <span class="arrow left-arrow" [class.active]="activeIndex === 2">➜</span>
+      <button routerLink="/recipe-management" class="navigate-button">
+        Rezept-Verwaltung
+      </button>
+      <span class="arrow right-arrow" [class.active]="activeIndex === 2">➜</span>
+    </div>
+
+    <!-- Button for ingredient management -->
+    <div class="button-wrapper">
+      <span class="arrow left-arrow" [class.active]="activeIndex === 3">➜</span>
+      <button routerLink="/ingredient-management" class="navigate-button">
+        Zutaten-Verwaltung
+      </button>
+      <span class="arrow right-arrow" [class.active]="activeIndex === 3">➜</span>
+    </div>
+
+    <!-- Button for favorite management -->
+    <div class="button-wrapper">
+      <span class="arrow left-arrow" [class.active]="activeIndex === 4">➜</span>
+      <button routerLink="/favorites" class="navigate-button">
+        Favoriten-Verwaltung
+      </button>
+      <span class="arrow right-arrow" [class.active]="activeIndex === 4">➜</span>
+    </div>
+
+    <!-- Button for user management -->
+    <div class="button-wrapper">
+      <span class="arrow left-arrow" [class.active]="activeIndex === 5">➜</span>
+      <button routerLink="/user-management" class="navigate-button">
+        Benutzer-Verwaltung
+      </button>
+      <span class="arrow right-arrow" [class.active]="activeIndex === 5">➜</span>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,97 @@
+<div class="recipe-management-container">
+  <h2>Rezeptverwaltung</h2>
+
+  <!-- 🔹 Drpdown -->
+  <label>Aktion wählen:</label>
+  <select [(ngModel)]="selectedAction">
+    <option value="create">Neues Rezept erstellen</option>
+    <option value="update">Rezept bearbeiten</option>
+    <option value="delete">Rezept löschen</option>
+  </select>
+
+  <!-- 🔹 New recipe -->
+  <div *ngIf="selectedAction === 'create'">
+    <h3>Neues Rezept erstellen</h3>
+
+    <label>Rezeptname *</label>
+    <input type="text" [(ngModel)]="newRecipe.name" required />
+
+    <label>Beschreibung *</label>
+    <textarea [(ngModel)]="newRecipe.description"></textarea>
+
+    <h4>Durch Klicken auf eine Zutat im Dropdown Menü diese hinzufügen:</h4>
+    <select [(ngModel)]="selectedIngredientId">
+      <option value="">-- Zutat auswählen --</option>
+      <option *ngFor="let ingredient of availableIngredients" [value]="ingredient.id">
+        {{ ingredient.name }}
+      </option>
+    </select>
+    <button (click)="addIngredientToNewRecipe()">➕ Hinzufügen</button>
+
+    <ul *ngIf="selectedIngredients.length > 0">
+      <li *ngFor="let ingredient of selectedIngredients">
+        {{ ingredient.name }}
+        <button (click)="removeIngredientFromNewRecipe(ingredient.id)">❌</button>
+      </li>
+    </ul>
+
+    <p *ngIf="selectedIngredients.length === 0" class="warning">
+      ❌ Du musst mindestens eine Zutat hinzufügen!
+    </p>
+
+    <button class="create-button" (click)="createRecipe()" [disabled]="selectedIngredients.length < 1">
+      ✅ Rezept erstellen
+    </button>
+  </div>
+
+  <!-- Edit recipe -->
+  <div *ngIf="selectedAction === 'update'">
+    <h3>Rezept bearbeiten</h3>
+
+    <label>Rezept auswählen:</label>
+    <select [(ngModel)]="selectedRecipeId" (change)="loadRecipeForUpdate()">
+      <option value="">-- Rezept auswählen --</option>
+      <option *ngFor="let recipe of availableRecipes" [value]="recipe.id">
+        {{ recipe.name }}
+      </option>
+    </select>
+
+    <label>Rezeptname *</label>
+    <input type="text" [(ngModel)]="newRecipe.name" required />
+
+    <label>Beschreibung *</label>
+    <textarea [(ngModel)]="newRecipe.description"></textarea>
+
+    <h4>Zutaten zum Rezept hinzufügen:</h4>
+    <select [(ngModel)]="selectedIngredientId">
+      <option value="">-- Zutat auswählen --</option>
+      <option *ngFor="let ingredient of availableIngredients" [value]="ingredient.id">
+        {{ ingredient.name }}
+      </option>
+    </select>
+    <button (click)="addIngredientToNewRecipe()">➕ Hinzufügen</button>
+
+    <ul>
+      <li *ngFor="let ingredient of selectedIngredients">
+        {{ ingredient.name }}
+      </li>
+    </ul>
+
+    <button (click)="updateRecipe()">🔄 Rezept aktualisieren</button>
+  </div>
+
+  <!-- Delete Recipe -->
+  <div *ngIf="selectedAction === 'delete'">
+    <h3>Rezept löschen</h3>
+
+    <label>Rezept auswählen:</label>
+    <select [(ngModel)]="deleteRecipeId">
+      <option value="">-- Rezept auswählen --</option>
+      <option *ngFor="let recipe of availableRecipes" [value]="recipe.id">
+        {{ recipe.name }}
+      </option>
+    </select>
+
+    <button class="delete-button" (click)="deleteRecipe()">🗑 Rezept löschen</button>
+  </div>
+</div>

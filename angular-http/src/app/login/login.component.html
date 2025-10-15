@@ -1,0 +1,21 @@
+<div class="login-container">
+  <h2>Login oder Registrierung</h2>
+  
+  <form>
+    <div>
+      <label for="username">Benutzername:</label>
+      <input id="username" type="text" [(ngModel)]="username" name="username" placeholder="Benutzername eingeben">
+    </div>
+
+    <div>
+      <label for="password">Passwort:</label>
+      <input id="password" type="password" [(ngModel)]="password" name="password" placeholder="Passwort eingeben">
+    </div>
+
+    <!-- ✅ Login Button -->
+    <button type="button" class="login-button" (click)="onLogin()">🔓 Login</button>
+
+    <!-- ✅ Register Button -->
+    <button type="button" class="register-button" (click)="onRegister()">🆕 Registrieren</button>
+  </form>
+</div>

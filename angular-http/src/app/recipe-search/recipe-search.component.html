@@ -1,0 +1,96 @@
+<div *ngIf="loadingFavorites">
+  <p>🔄 Favoriten werden geladen...</p>
+</div>
+
+<!-- Selection Recipe Fields -->
+<div class="filter-bar">
+  <h3>Rezept-Felder auswählen:</h3>
+  <div class="checkbox-group">
+    <label *ngFor="let field of availableFields">
+      <input type="checkbox" [checked]="selectedFields.has(field.key)" (change)="toggleField(field.key)" />
+      {{ field.label }}
+    </label>
+  </div>
+</div>
+
+<!-- SElection Ingredients -->
+<div *ngIf="selectedFields.has('ingredients')" class="filter-bar">
+  <h3>Zutaten-Felder auswählen:</h3>
+  <div class="checkbox-group">
+    <label *ngFor="let field of availableIngredientFields">
+      <input type="checkbox" [checked]="selectedIngredientFields.has(field.key)"
+        (change)="toggleIngredientField(field.key)" />
+      {{ field.label }}
+    </label>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <h3>Rezept-Suche</h3>
+  <div class="filter-inputs">
+    <input type="text" [(ngModel)]="searchParams.name" placeholder="Rezeptname">
+    <input type="text" [(ngModel)]="searchParams.descriptionContains" placeholder="Beschreibung enthält">
+    <input type="text" [(ngModel)]="searchParams.ingredient" placeholder="Zutat">
+
+    <input type="number" [(ngModel)]="searchParams.minKcal" placeholder="Min. Kcal">
+    <input type="number" [(ngModel)]="searchParams.maxKcal" placeholder="Max. Kcal">
+
+    <input type="number" [(ngModel)]="searchParams.minEiweiss" placeholder="Min. Eiweiß">
+    <input type="number" [(ngModel)]="searchParams.maxEiweiss" placeholder="Max. Eiweiß">
+
+    <input type="number" [(ngModel)]="searchParams.minFett" placeholder="Min. Fett">
+    <input type="number" [(ngModel)]="searchParams.maxFett" placeholder="Max. Fett">
+
+    <button (click)="loadRecipes()">🔍 Suche</button>
+    <button (click)="resetFilters()">♻️ Zurücksetzen</button>
+  </div>
+</div>
+
+<!-- REcipe List -->
+<div class="recipe-list-container">
+  <h2>Alle Rezepte</h2>
+  <ul>
+    <li *ngFor="let recipe of recipes">
+      <h3>
+        <span *ngIf="selectedFields.has('id')">{{ recipe.id }}:</span>
+        <span *ngIf="selectedFields.has('name')">{{ recipe.name }}</span>
+      </h3>
+      <p *ngIf="selectedFields.has('description')">{{ recipe.description }}</p>
+
+      <p *ngIf="selectedFields.has('kcal')"><strong>Kalorien:</strong> {{ recipe.kcal }}</p>
+      <p *ngIf="selectedFields.has('fett')"><strong>Fett:</strong> {{ recipe.fett }}g</p>
+      <p *ngIf="selectedFields.has('kohlenhydrate')"><strong>Kohlenhydrate:</strong> {{ recipe.kohlenhydrate }}g</p>
+      <p *ngIf="selectedFields.has('zucker')"><strong>Zucker:</strong> {{ recipe.zucker }}</p>
+      <p *ngIf="selectedFields.has('eiweiss')"><strong>Eiweiß:</strong> {{ recipe.eiweiss }}</p>
+      <p *ngIf="selectedFields.has('salz')"><strong>Salz:</strong> {{ recipe.salz }}</p>
+
+      <!-- Ingredients -->
+      <div *ngIf="selectedFields.has('ingredients')">
+        <h4>Zutaten:</h4>
+        <ul>
+          <li *ngFor="let ingredient of recipe.ingredients">
+            <span *ngIf="selectedIngredientFields.has('id')">{{ ingredient.id }}:</span>
+            <span *ngIf="selectedIngredientFields.has('name')">{{ ingredient.name }}</span>
+            <span *ngIf="selectedIngredientFields.has('kcal')"> ({{ ingredient.kcal }} Kcal)</span>
+            <span *ngIf="selectedIngredientFields.has('fett')">, {{ ingredient.fett }}g Fett</span>
+            <span *ngIf="selectedIngredientFields.has('kohlenhydrate')">, {{ ingredient.kohlenhydrate }}g
+              Kohlenhydrate</span>
+            <span *ngIf="selectedIngredientFields.has('zucker')">, {{ ingredient.zucker }}g Zucker</span>
+            <span *ngIf="selectedIngredientFields.has('eiweiss')">, {{ ingredient.eiweiss }}g Eiweiß</span>
+            <span *ngIf="selectedIngredientFields.has('salz')">, {{ ingredient.salz }}g Salz</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Favorite Button-->
+      <button *ngIf="recipe.id !== undefined && isFavorite(recipe.id!)" class="favorite-remove" (click)="removeFromFavorites(recipe.id!)">
+        ❌ Aus Favoriten entfernen
+      </button>
+      
+      <button *ngIf="recipe.id !== undefined && !isFavorite(recipe.id!)" class="favorite-add" (click)="addToFavorites(recipe.id!)">
+        ➕ Zu Favoriten hinzufügen
+      </button>
+   
+    </li>
+  </ul>
+</div>

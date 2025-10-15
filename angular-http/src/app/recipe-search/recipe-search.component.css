@@ -1,0 +1,344 @@
+.recipe-list-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+h2 {
+  text-align: center;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+h3 {
+  margin: 0 0 5px;
+}
+
+p {
+  margin: 5px 0;
+}
+/* Stil für die Rezeptliste */
+.recipe-list-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+h2 {
+  text-align: center;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+/* Styling für den Zutaten-Button */
+button {
+  display: block;
+  margin: 10px 0;
+  padding: 8px 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Styling für die Zutatenliste */
+.ingredients-list {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #e9ecef;
+  border-radius: 5px;
+}
+
+.ingredients-list li {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+/* Styling für Zutatenliste */
+.ingredients-list {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #e9ecef;
+  border-radius: 5px;
+}
+
+.ingredients-details-list {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #d1ecf1;
+  border-radius: 5px;
+  border: 1px solid #0c5460;
+}
+
+.ingredients-details-list li {
+  margin: 5px 0;
+  font-size: 14px;
+  padding: 5px;
+  background-color: #fff;
+  border-radius: 3px;
+}
+
+/* Styling für die Buttons */
+button {
+  display: block;
+  margin: 10px 0;
+  padding: 8px 12px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Container für die Rezepte */
+.recipe-list-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+/* Überschriften */
+h2 {
+  text-align: center;
+  color: #333;
+}
+
+/* Ungeordnete Liste für Rezepte */
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+/* Einzelne Rezepte */
+li {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+/* Rezept-Titel */
+h3 {
+  margin: 0 0 5px;
+  color: #ff4500;
+}
+
+/* Allgemeiner Absatzstil */
+p {
+  margin: 5px 0;
+}
+
+/* Standard-Button-Styling */
+button {
+  display: inline-block;
+  margin: 5px 5px 5px 0;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Button: Zutaten anzeigen */
+button:nth-of-type(1) {
+  background-color: #007bff;
+  color: white;
+}
+
+button:nth-of-type(1):hover {
+  background-color: #0056b3;
+}
+
+/* Button: Details anzeigen */
+button:nth-of-type(2) {
+  background-color: #28a745;
+  color: white;
+}
+
+button:nth-of-type(2):hover {
+  background-color: #1e7e34;
+}
+
+/* Button: Zu Favoriten hinzufügen */
+button:nth-of-type(3) {
+  background-color: #ffc107;
+  color: black;
+}
+
+button:nth-of-type(3):hover {
+  background-color: #e0a800;
+}
+
+/* Button: Aus Favoriten entfernen */
+button:nth-of-type(4) {
+  background-color: #dc3545;
+  color: white;
+}
+
+button:nth-of-type(4):hover {
+  background-color: #c82333;
+}
+
+/* Zutatenliste */
+.ingredients-list, .ingredients-details-list {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #e9ecef;
+  border-radius: 5px;
+}
+
+.ingredients-list li, .ingredients-details-list li {
+  margin: 5px 0;
+  font-size: 14px;
+}
+
+.details-list {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #d1ecf1;
+  border-radius: 5px;
+  border: 1px solid #0c5460;
+}
+
+.details-list li {
+  margin: 5px 0;
+  font-size: 14px;
+  padding: 5px;
+  background-color: #fff;
+  border-radius: 3px;
+}
+.filter-bar {
+  background-color: #f8f9fa;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.checkbox-group label {
+  margin-right: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.recipe-list-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+h3 {
+  color: #ff4500;
+}
+
+h4 {
+  margin-top: 10px;
+}
+
+p {
+  margin: 5px 0;
+}
+
+.filter-bar {
+  background-color: #f8f9fa;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.checkbox-group label {
+  margin-right: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+/* ✅ Grüner Button für "Zu Favoriten hinzufügen" */
+.favorite-add {
+  background-color: #28a745; /* Grün */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+.favorite-add:hover {
+  background-color: #218838;
+}
+
+/* ❌ Roter Button für "Aus Favoriten entfernen" */
+.favorite-remove {
+  background-color: #dc3545; /* Rot */
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+}
+
+.favorite-remove:hover {
+  background-color: #c82333;
+}

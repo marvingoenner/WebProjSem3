@@ -1,0 +1,52 @@
+type Query {
+    allRecipes: [RecipeDTO]
+    getRecipe(id: ID!): RecipeDTO
+    allUsers: [User!]
+    getUserById(id: ID!): User
+    searchRecipeIDsByUser(userId: ID!): [Int]
+    searchRecipesByUser(userId: ID!): [RecipeDTO]
+    getUsersWithRecipesAndIngredients: [UserWithRecipes]
+    getUsersWithSimilarRecipes(userId: ID!): [User]
+    getMostFavoriteRecipes(amount: Int!): [RecipeDTO]
+    searchRecipes(
+        name: String, minKcal: Float, maxKcal: Float, minFett: Float, maxFett: Float, 
+        minKohlenhydrate: Float, maxKohlenhydrate: Float, minZucker: Float, maxZucker: Float, 
+        minEiweiss: Float, maxEiweiss: Float, maxSalz: Float, ingredient: String, 
+        descriptionContains: String
+    ): [RecipeDTO]
+}
+
+type UserWithRecipes {
+    user: User!
+    recipes: [RecipeDTO]
+}
+
+type RecipeDTO {
+    id: ID
+    name: String
+    description: String
+    kcal: Float
+    fett: Float
+    kohlenhydrate: Float
+    zucker: Float
+    eiweiss: Float
+    salz: Float
+    ingredients: [IngredientDTO]
+}
+
+type IngredientDTO {
+    id: ID
+    name: String
+    kcal: Float
+    fett: Float
+    kohlenhydrate: Float
+    zucker: Float
+    eiweiss: Float
+    salz: Float
+}
+
+type User {
+    id: ID!
+    username: String!
+    recipes: [Int!]
+}

@@ -1,0 +1,75 @@
+<div class="ingredient-management-container">
+  <h2>Zutatenverwaltung</h2>
+
+  <!-- Dropdown-Menu -->
+  <label for="action">Aktion wählen:</label>
+  <select id="action" [(ngModel)]="selectedAction">
+    <option value="create">Zutat erstellen</option>
+    <option value="update">Zutat bearbeiten</option>
+    <option value="delete">Zutat löschen</option>
+  </select>
+
+  <!-- New Ingredient -->
+  <div *ngIf="selectedAction === 'create'" class="ingredient-form">
+    <h3>Neue Zutat erstellen</h3>
+
+    <form (ngSubmit)="createIngredient()">
+      <label for="name">Name *</label>
+      <input id="name" type="text" [(ngModel)]="newIngredient.name" name="name" required />
+
+      <!-- Nutritions -->
+      <h4>Nährwerte</h4>
+      <label for="kcal">Kcal</label>
+      <input id="kcal" type="number" [(ngModel)]="newIngredient.kcal" name="kcal" min="0" required />
+      <label for="fett">Fett (g)</label>
+      <input id="fett" type="number" [(ngModel)]="newIngredient.fett" name="fett" min="0" />
+      <label for="kohlenhydrate">Kohlenhydrate (g)</label>
+      <input id="kohlenhydrate" type="number" [(ngModel)]="newIngredient.kohlenhydrate" name="kohlenhydrate" min="0" />
+      <label for="zucker">Zucker (g)</label>
+      <input id="zucker" type="number" [(ngModel)]="newIngredient.zucker" name="zucker" />
+      <label for="eiweiss">Eiweiß (g)</label>
+      <input id="eiweiss" type="number" [(ngModel)]="newIngredient.eiweiss" name="eiweiss" />
+      <label for="salz">Salz (g)</label>
+      <input id="salz" type="number" [(ngModel)]="newIngredient.salz" name="salz" />
+
+      <!-- Vreate button -->
+      <button type="submit" class="create-button">Zutat erstellen</button>
+    </form>
+  </div>
+
+  <!-- Update ingredient -->
+  <div *ngIf="selectedAction === 'update'" class="ingredient-form">
+    <h3>Zutat bearbeiten</h3>
+    <input type="number" [(ngModel)]="selectedIngredientId" (input)="loadIngredientForUpdate()" placeholder="Zutaten-ID eingeben" />
+
+    <form *ngIf="ingredientToEdit" (ngSubmit)="updateIngredient()">
+      <label>Name *</label>
+      <input type="text" [(ngModel)]="ingredientToEdit.name" name="name" required />
+
+      <h4>Nährwerte</h4>
+      <label>Kalorien</label>
+      <input type="number" [(ngModel)]="ingredientToEdit.kcal" name="kcal" min="0" required />
+      <label>Fett (g)</label>
+      <input type="number" [(ngModel)]="ingredientToEdit.fett" name="fett" />
+      <label>Kohlenhydrate (g)</label>
+      <input type="number" [(ngModel)]="ingredientToEdit.kohlenhydrate" name="kohlenhydrate" />
+      <label>Zucker (g)</label>
+      <input type="number" [(ngModel)]="ingredientToEdit.zucker" name="zucker" />
+      <label>Eiweiß (g)</label>
+      <input type="number" [(ngModel)]="ingredientToEdit.eiweiss" name="eiweiss" />
+      <label>Salz (g)</label>
+      <input type="number" [(ngModel)]="ingredientToEdit.salz" name="salz" />
+
+      <!-- button update -->
+      <button type="submit" class="update-button">Zutat aktualisieren</button>
+    </form>
+  </div>
+
+  <!-- delete ingredient -->
+  <div *ngIf="selectedAction === 'delete'" class="ingredient-form">
+    <h3>Zutat löschen</h3>
+    <input type="number" [(ngModel)]="deleteIngredientId" (input)="loadIngredientNameForDelete()" placeholder="Zutaten-ID eingeben" />
+    <p *ngIf="deleteIngredientName">Zutat: <strong>{{ deleteIngredientName }}</strong></p>
+    <button (click)="deleteIngredient()" class="delete-button">Zutat löschen</button>
+  </div>
+</div>

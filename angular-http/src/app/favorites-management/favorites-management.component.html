@@ -1,0 +1,110 @@
+<div class="favorites-container">
+  <h2>Favoriten-Verwaltung</h2>
+
+  <!-- Dropdown for Favorite options -->
+  <label for="favoriteType">Favoriten anzeigen:</label>
+  <select id="favoriteType" [(ngModel)]="favoriteType" (change)="updateFavorites()">
+    <option value="personal">Meine Favoriten</option>
+    <option value="mostFavorite">Beliebteste Rezepte</option>
+  </select>
+
+  <!-- My favorites-->
+  <div *ngIf="favoriteType === 'personal'">
+    <h3>Meine Favoriten</h3>
+    <ul *ngIf="favorites.length > 0; else noFavorites">
+      <li *ngFor="let recipe of favorites">
+        <h3>{{ recipe.id }}: {{ recipe.name }}</h3>
+        <p><strong>Beschreibung:</strong> {{ recipe.description }}</p>
+  
+        <p>
+          <strong>Kalorien:</strong> {{ recipe.kcal }} kcal<br>
+          <strong>Fett:</strong> {{ recipe.fett }}g<br>
+          <strong>Kohlenhydrate:</strong> {{ recipe.kohlenhydrate }}g<br>
+          <strong>Zucker:</strong> {{ recipe.zucker || 0 }}g<br>
+          <strong>Eiweiß:</strong> {{ recipe.eiweiss || 0 }}g<br>
+          <strong>Salz:</strong> {{ recipe.salz || 0 }}g
+        </p>
+  
+        <!-- show ingredients -->
+        <div *ngIf="recipe.ingredients.length > 0">
+          <h4>Zutaten:</h4>
+          <ul>
+            <li *ngFor="let ingredient of recipe.ingredients">
+              <strong>{{ ingredient.name }}</strong> 
+              ({{ ingredient.kcal }} kcal, 
+              {{ ingredient.fett }}g Fett, 
+              {{ ingredient.kohlenhydrate }}g Kohlenhydrate, 
+              {{ ingredient.zucker || 0 }}g Zucker, 
+              {{ ingredient.eiweiss || 0 }}g Eiweiß, 
+              {{ ingredient.salz || 0 }}g Salz)
+            </li>
+          </ul>
+        </div>
+
+        <!-- remove button -->
+        <button class="remove-button" (click)="removeFavorite(recipe.id!)">
+          ❌ Aus Favoriten entfernen
+        </button>
+
+      </li>
+    </ul>
+  </div>
+  
+  <!-- if no favorites exist -->
+  <ng-template #noFavorites>
+    <p>Du hast noch keine Favoriten.</p>
+  </ng-template>
+  
+
+  <!-- If most favorite recipes is clickes -->
+<div *ngIf="favoriteType === 'mostFavorite'">
+  <h3>Beliebteste Rezepte</h3>
+  
+  <label for="recipeAmount">Anzahl der beliebtesten Rezepte - Drück Enter zum Bestätigen:</label>
+  <input id="recipeAmount" type="number" [(ngModel)]="mostFavoriteAmount" (change)="updateFavorites()" min="1" max="20"/>
+
+  <!-- options for recipe fields -->
+  <div class="filter-bar">
+    <h3>Felder auswählen:</h3>
+    <div class="checkbox-group">
+      <label *ngFor="let field of availableFields">
+        <input type="checkbox" [checked]="selectedFields.has(field.key)" (change)="toggleField(field.key)" />
+        {{ field.label }}
+      </label>
+    </div>
+  </div>
+
+  <ul>
+    <li *ngFor="let recipe of mostFavoriteRecipes">
+      <h3>
+        <span *ngIf="selectedFields.has('id')">{{ recipe.id }}:</span>
+        <span *ngIf="selectedFields.has('name')">{{ recipe.name }}</span>
+      </h3>
+      <p *ngIf="selectedFields.has('description')">{{ recipe.description }}</p>
+
+      <p *ngIf="selectedFields.has('kcal')"><strong>Kalorien:</strong> {{ recipe.kcal }}</p>
+      <p *ngIf="selectedFields.has('fett')"><strong>Fett:</strong> {{ recipe.fett }}g</p>
+      <p *ngIf="selectedFields.has('kohlenhydrate')"><strong>Kohlenhydrate:</strong> {{ recipe.kohlenhydrate }}g</p>
+      <p *ngIf="selectedFields.has('zucker')"><strong>Zucker:</strong> {{ recipe.zucker }}</p>
+      <p *ngIf="selectedFields.has('eiweiss')"><strong>Eiweiß:</strong> {{ recipe.eiweiss }}</p>
+      <p *ngIf="selectedFields.has('salz')"><strong>Salz:</strong> {{ recipe.salz }}</p>
+
+      <!-- show ingredients immediately under every recipe -->
+      <div *ngIf="selectedFields.has('ingredients') && recipe.ingredients.length > 0">
+        <h4>Zutaten:</h4>
+        <ul>
+          <li *ngFor="let ingredient of recipe.ingredients">
+            <strong>{{ ingredient.name }}</strong> 
+            ({{ ingredient.kcal }} Kcal, 
+            {{ ingredient.fett }}g Fett, 
+            {{ ingredient.kohlenhydrate }}g Kohlenhydrate, 
+            {{ ingredient.zucker || 0 }}g Zucker, 
+            {{ ingredient.eiweiss || 0 }}g Eiweiß, 
+            {{ ingredient.salz || 0 }}g Salz)
+          </li>
+        </ul>
+      </div>
+    </li>
+  </ul>
+</div>
+</div>

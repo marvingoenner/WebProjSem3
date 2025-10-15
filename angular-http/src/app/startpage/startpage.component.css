@@ -1,0 +1,79 @@
+/* Background of the start page */
+.startpage-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* Align to the top instead of center */
+  height: 100vh;
+  background: #ffffff; /* White background */
+  font-family: 'Arial', sans-serif;
+}
+
+/* Container for the buttons */
+.button-container {
+  display: flex;
+  flex-direction: column; /* Buttons stacked vertically */
+  gap: 1px; /* Minimal space between buttons */
+  align-items: center; /* Center the buttons */
+  margin-top: 30px; /* Space between header and buttons */
+}
+
+/* Light blue buttons */
+.navigate-button {
+  display: block;
+  width: 250px; /* Uniform button width */
+  padding: 15px 30px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #64b5f6, #42a5f5); /* Light blue */
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: center;
+}
+
+/* Hover effect for buttons */
+.navigate-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #4fa3f3, #2196f3);
+}
+
+/* Click effect for buttons */
+.navigate-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Wrapper for button + arrows */
+.button-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Space between arrows and button */
+}
+
+/* Style for arrows */
+.arrow {
+  font-size: 50px; /* Keep the size */
+  color: grey;
+  transition: color 0.2s ease-in-out;
+  transform: scaleY(0.6); /* Vertically reduced by one-third */
+}
+
+/* Style for the highlighted arrow (dark blue) */
+.arrow.active {
+  color: #1a237e; /* Dark blue */
+}
+
+/* Correct positioning of arrows next to buttons */
+.left-arrow {
+  margin-right: 20px; /* More space to the button */
+}
+
+.right-arrow {
+  margin-left: 20px; /* More space to the button */
+  transform: scaleX(-1) scaleY(0.66); /* Mirror to the left + vertically reduced */
+}

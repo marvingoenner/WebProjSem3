@@ -1,0 +1,54 @@
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between; /* Left and right buttons, title in the center */
+  align-items: center;
+  background: linear-gradient(135deg, #2c3e50, #34495e);
+  color: white;
+  padding: 20px; /* More padding for vertical size */
+  height: 80px; /* Fixed height for better consistency */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Centered title */
+.logo {
+  flex-grow: 1; /* Takes the full width, stays centered */
+  text-align: center; /* Text is centered */
+  font-size: 26px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: Arial, sans-serif;
+}
+
+/* If logged out, title remains centered */
+.center-title {
+  flex-grow: 1;
+  text-align: center;
+}
+
+/* Home & Logout buttons */
+.home-button, .logout-button {
+  background-color: #ffcc00;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.home-button:hover, .logout-button:hover {
+  background-color: #ffaa00;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Click effect */
+.home-button:active, .logout-button:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}

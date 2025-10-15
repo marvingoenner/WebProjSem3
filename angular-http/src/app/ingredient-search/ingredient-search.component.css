@@ -1,0 +1,49 @@
+.ingredient-list-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  text-align: center;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  color: #ff4500;
+  margin-bottom: 20px;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 20px;
+}
+
+.ingredient-card {
+  background-color: white;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.ingredient-card h3 {
+  margin: 0 0 10px;
+  color: #007bff;
+}
+
+.ingredient-card p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.ingredient-card p strong {
+  color: #000;
+}
+
+  

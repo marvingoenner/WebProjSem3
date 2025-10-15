@@ -1,0 +1,50 @@
+<div class="user-management-container">
+  <h2>👤 Benutzerverwaltung</h2>
+
+  <!-- Show users -->
+  <button (click)="fetchUsers()">Benutzer anzeigen</button>
+
+  <!-- Fields for selection -->
+  <div class="field-selection">
+    <label *ngFor="let field of allFields">
+      <input type="checkbox" [checked]="selectedFields.includes(field)" (change)="toggleField(field)"> {{ field }}
+    </label>
+  </div>
+
+  <!-- user list -->
+  <table>
+    <tr>
+      <th *ngFor="let field of selectedFields">{{ field }}</th>
+      <th *ngIf="userId === '1'">Aktionen</th>
+    </tr>
+    <tr *ngFor="let user of users">
+      <td *ngFor="let field of selectedFields">{{ user[field] }}</td>
+      <td *ngIf="userId === '1'">
+        <button (click)="deleteUser(user.id)">🗑 Löschen</button>
+      </td>
+    </tr>
+  </table>
+
+  <!-- add new user -->
+  <div *ngIf="userId === '1'">
+    <h3>Neuen Benutzer anlegen</h3>
+    <input #newUsername placeholder="Benutzername">
+    <input #newPassword type="password" placeholder="Passwort">
+    <input #newRecipes placeholder="Rezepte IDs (z.B. 1,2,3)">
+    <button (click)="createUser(newUsername.value, newPassword.value, convertToNumberArray(newRecipes.value))">
+      ➕ Benutzer hinzufügen
+    </button>
+  </div>
+
+  <!-- update user -->
+  <div *ngIf="userId === '1'">
+    <h3>Benutzer aktualisieren</h3>
+    <input #updateUserId placeholder="User ID">
+    <input #updateUsername placeholder="Neuer Benutzername">
+    <input #updatePassword type="password" placeholder="Neues Passwort">
+    <input #updateRecipes placeholder="Neue Rezept-IDs (z.B. 1,2,3)">
+    <button (click)="updateUser(updateUserId.value, updateUsername.value, updatePassword.value, convertToNumberArray(updateRecipes.value))">
+      ✏ Benutzer aktualisieren
+    </button>
+  </div>
+</div>
